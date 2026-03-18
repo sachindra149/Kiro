@@ -1,0 +1,1137 @@
+/* Ocean Adventure - Kids Interactive Website */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+    background: linear-gradient(180deg, #87CEEB 0%, #4682B4 50%, #191970 100%);
+    height: 100vh;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="24" font-size="24">🐬</text></svg>'), auto;
+}
+
+/* Custom cursor */
+#customCursor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 32px;
+    transform: translate(-50%, -50%);
+    transition: all 0.1s ease;
+    user-select: none;
+}
+
+.ocean-world {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg,
+            #87CEEB 0%,
+            /* Light blue at top */
+            #4682B4 30%,
+            /* Medium blue */
+            #2F4F4F 70%,
+            /* Dark slate gray */
+            #191970 100%
+            /* Midnight blue at bottom */
+        );
+}
+
+/* Ocean Background */
+.ocean-background {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Animated Bubbles */
+.bubbles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: bubble-rise 8s infinite linear;
+}
+
+.bubble:nth-child(1) {
+    width: 20px;
+    height: 20px;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 6s;
+}
+
+.bubble:nth-child(2) {
+    width: 15px;
+    height: 15px;
+    left: 20%;
+    animation-delay: 1s;
+    animation-duration: 8s;
+}
+
+.bubble:nth-child(3) {
+    width: 25px;
+    height: 25px;
+    left: 35%;
+    animation-delay: 2s;
+    animation-duration: 7s;
+}
+
+.bubble:nth-child(4) {
+    width: 18px;
+    height: 18px;
+    left: 50%;
+    animation-delay: 3s;
+    animation-duration: 9s;
+}
+
+.bubble:nth-child(5) {
+    width: 22px;
+    height: 22px;
+    left: 65%;
+    animation-delay: 1.5s;
+    animation-duration: 6.5s;
+}
+
+.bubble:nth-child(6) {
+    width: 16px;
+    height: 16px;
+    left: 75%;
+    animation-delay: 4s;
+    animation-duration: 8.5s;
+}
+
+.bubble:nth-child(7) {
+    width: 30px;
+    height: 30px;
+    left: 85%;
+    animation-delay: 0.5s;
+    animation-duration: 7.5s;
+}
+
+.bubble:nth-child(8) {
+    width: 12px;
+    height: 12px;
+    left: 95%;
+    animation-delay: 2.5s;
+    animation-duration: 9.5s;
+}
+
+@keyframes bubble-rise {
+    0% {
+        bottom: -50px;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        bottom: 100vh;
+        opacity: 0;
+    }
+}
+
+/* Sea Creatures */
+.sea-creature {
+    position: absolute;
+    transition: all 0.5s ease-out;
+    cursor: pointer;
+    will-change: transform;
+}
+
+.whale {
+    top: 5%;
+    left: 10%;
+    font-size: 5.6em;
+    animation: whale-swim 12s infinite ease-in-out;
+}
+
+.whale-body {
+    transition: transform 0.3s ease;
+}
+
+.whale:hover .whale-body {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.dolphin {
+    font-size: 3.5em;
+    animation: dolphin-jump 10s infinite ease-in-out;
+}
+
+#dolphin1 {
+    top: 5%;
+    left: 40%;
+    animation-delay: 1s;
+}
+
+#dolphin2 {
+    top: 5%;
+    left: 70%;
+    animation-delay: 6s;
+}
+
+#dolphin3 {
+    top: 30%;
+    left: 10%;
+    animation-delay: 3s;
+}
+
+.dolphin-body {
+    transition: transform 0.3s ease;
+}
+
+.dolphin:hover .dolphin-body {
+    transform: scale(1.3) rotate(-10deg);
+}
+
+.fish {
+    font-size: 2.8em;
+    animation: fish-swim 8s infinite ease-in-out;
+}
+
+#fish1 {
+    top: 30%;
+    left: 40%;
+    animation-delay: 2s;
+}
+
+#fish2 {
+    top: 30%;
+    left: 70%;
+    animation-delay: 5s;
+}
+
+#fish3 {
+    top: 55%;
+    left: 10%;
+    animation-delay: 7s;
+}
+
+#fish4 {
+    top: 55%;
+    left: 40%;
+    animation-delay: 1.5s;
+}
+
+#fish5 {
+    top: 55%;
+    left: 70%;
+    animation-delay: 4.5s;
+}
+
+#fish6 {
+    top: 80%;
+    left: 10%;
+    animation-delay: 6.5s;
+}
+
+#fish7 {
+    top: 80%;
+    left: 40%;
+    animation-delay: 0.5s;
+}
+
+.fish-body {
+    transition: transform 0.2s ease;
+}
+
+.fish:hover .fish-body {
+    transform: scale(1.4) rotate(15deg);
+}
+
+/* Sea Plants */
+.sea-plant {
+    position: absolute;
+    bottom: 0;
+    font-size: 4.25em;
+    animation: plant-sway 4s infinite ease-in-out;
+}
+
+#plant1 {
+    left: 2%;
+    animation-delay: 0s;
+}
+
+#plant2 {
+    left: 20%;
+    animation-delay: 1s;
+}
+
+#plant3 {
+    left: 38%;
+    animation-delay: 2s;
+}
+
+#plant4 {
+    left: 56%;
+    animation-delay: 0.5s;
+}
+
+#plant5 {
+    left: 74%;
+    animation-delay: 1.5s;
+}
+
+#plant6 {
+    left: 92%;
+    animation-delay: 2.5s;
+}
+
+.plant-stem {
+    transition: transform 0.3s ease;
+    transform-origin: bottom center;
+}
+
+.sea-plant:hover .plant-stem {
+    transform: scale(1.2) rotate(10deg);
+}
+
+/* Interactive Elements */
+.treasure-chest {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    font-size: 4.25em;
+    animation: treasure-glow 3s infinite ease-in-out;
+    cursor: pointer;
+}
+
+.chest {
+    transition: transform 0.3s ease;
+}
+
+.treasure-chest:hover .chest {
+    transform: scale(1.5) rotate(360deg);
+}
+
+.starfish {
+    position: absolute;
+    bottom: 25%;
+    right: 15%;
+    font-size: 3.5em;
+    animation: starfish-twinkle 2s infinite ease-in-out;
+    cursor: pointer;
+}
+
+.starfish:hover {
+    transform: scale(1.3) rotate(180deg);
+}
+
+.shell {
+    position: absolute;
+    bottom: 30%;
+    left: 25%;
+    font-size: 2.8em;
+    animation: shell-bob 3s infinite ease-in-out;
+    cursor: pointer;
+}
+
+.shell:hover {
+    transform: scale(1.4) rotate(-15deg);
+}
+
+/* Navigation */
+.ocean-nav {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+}
+
+.nav-item {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Sound Indicator */
+.sound-indicator {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-size: 1.1em;
+    color: #2F4F4F;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) translateY(0px);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) translateY(-10px);
+    }
+}
+
+@keyframes whale-swim {
+    0% {
+        transform: translateX(0) translateY(0) scale(1);
+    }
+
+    25% {
+        transform: translateX(150px) translateY(-20px) scale(1.05);
+    }
+
+    50% {
+        transform: translateX(300px) translateY(10px) scale(1);
+    }
+
+    75% {
+        transform: translateX(150px) translateY(25px) scale(1.05);
+    }
+
+    100% {
+        transform: translateX(0) translateY(0) scale(1);
+    }
+}
+
+@keyframes dolphin-jump {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: translateX(80px) translateY(-60px) rotate(-10deg) scale(1.1);
+    }
+
+    50% {
+        transform: translateX(160px) translateY(-80px) rotate(0deg) scale(1);
+    }
+
+    75% {
+        transform: translateX(240px) translateY(-60px) rotate(10deg) scale(1.1);
+    }
+
+    100% {
+        transform: translateX(320px) translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes fish-swim {
+    0% {
+        transform: translateX(0) translateY(0) scale(1);
+    }
+
+    25% {
+        transform: translateX(-80px) translateY(15px) scale(1.1);
+    }
+
+    50% {
+        transform: translateX(-160px) translateY(-15px) scale(1);
+    }
+
+    75% {
+        transform: translateX(-80px) translateY(20px) scale(1.1);
+    }
+
+    100% {
+        transform: translateX(0) translateY(0) scale(1);
+    }
+}
+
+@keyframes plant-sway {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(5deg);
+    }
+
+    75% {
+        transform: rotate(-5deg);
+    }
+}
+
+@keyframes treasure-glow {
+
+    0%,
+    100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.5) drop-shadow(0 0 20px gold);
+    }
+}
+
+@keyframes starfish-twinkle {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes shell-bob {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        transform: translateX(-50%) scale(1.05);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .welcome-message {
+        padding: 20px;
+        width: 90%;
+    }
+
+    .welcome-message h1 {
+        font-size: 2em;
+    }
+
+    .ocean-nav {
+        top: 10px;
+        right: 10px;
+    }
+
+    .nav-item {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+
+    .whale {
+        font-size: 3em;
+    }
+
+    .dolphin {
+        font-size: 2em;
+    }
+
+    .fish {
+        font-size: 1.5em;
+    }
+
+    .sea-plant {
+        font-size: 2em;
+    }
+}
+
+/* Hidden class for welcome message */
+.hidden {
+    display: none !important;
+}
+
+/* Interactive effects */
+.creature-excited {
+    animation: excited-bounce 0.5s ease-in-out !important;
+}
+
+@keyframes excited-bounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3) rotate(10deg);
+    }
+}
+
+.plant-dance {
+    animation: plant-dance 1s ease-in-out !important;
+}
+
+@keyframes plant-dance {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(15deg);
+    }
+
+    75% {
+        transform: rotate(-15deg);
+    }
+}
+
+/* I
+nteractive effects */
+.creature-excited {
+    animation: excited-bounce 0.5s ease-in-out !important;
+}
+
+@keyframes excited-bounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3) rotate(10deg);
+    }
+}
+
+.plant-dance {
+    animation: plant-dance 1s ease-in-out !important;
+}
+
+@keyframes plant-dance {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(15deg);
+    }
+
+    75% {
+        transform: rotate(-15deg);
+    }
+}
+
+/* O
+ctopus */
+.octopus {
+    font-size: 3.5em;
+    animation: octopus-float 14s infinite ease-in-out;
+}
+
+#octopus1 {
+    top: 80%;
+    left: 70%;
+    animation-delay: 3.5s;
+}
+
+#octopus2 {
+    top: 30%;
+    left: 85%;
+    animation-delay: 8s;
+}
+
+.octopus-body {
+    transition: transform 0.3s ease;
+}
+
+.octopus:hover .octopus-body {
+    transform: scale(1.3) rotate(20deg);
+}
+
+/* Seahorse */
+.seahorse {
+    font-size: 3.1em;
+    animation: seahorse-dance 9s infinite ease-in-out;
+}
+
+#seahorse1 {
+    top: 5%;
+    left: 85%;
+    animation-delay: 2.5s;
+}
+
+#seahorse2 {
+    top: 55%;
+    left: 85%;
+    animation-delay: 5.5s;
+}
+
+.seahorse-body {
+    transition: transform 0.3s ease;
+}
+
+.seahorse:hover .seahorse-body {
+    transform: scale(1.4) rotate(-15deg);
+}
+
+/* New Animations */
+@keyframes octopus-float {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: translateX(120px) translateY(-25px) rotate(3deg) scale(1.05);
+    }
+
+    50% {
+        transform: translateX(240px) translateY(-15px) rotate(-3deg) scale(1);
+    }
+
+    75% {
+        transform: translateX(120px) translateY(-30px) rotate(2deg) scale(1.05);
+    }
+
+    100% {
+        transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes seahorse-dance {
+    0% {
+        transform: translateX(0) translateY(0) scale(1);
+    }
+
+    25% {
+        transform: translateX(60px) translateY(-20px) scale(1.1);
+    }
+
+    50% {
+        transform: translateX(120px) translateY(-35px) scale(1);
+    }
+
+    75% {
+        transform: translateX(60px) translateY(-10px) scale(1.1);
+    }
+
+    100% {
+        transform: translateX(0) translateY(0) scale(1);
+    }
+}
+
+/* Coral
+ Trees */
+.coral-tree {
+    position: absolute;
+    bottom: 0;
+    font-size: 4em;
+    animation: tree-sway 6s infinite ease-in-out;
+    cursor: pointer;
+}
+
+#tree1 {
+    left: 15%;
+    animation-delay: 0s;
+}
+
+#tree2 {
+    left: 50%;
+    animation-delay: 2s;
+}
+
+#tree3 {
+    left: 82%;
+    animation-delay: 4s;
+}
+
+.tree-trunk {
+    transition: transform 0.3s ease;
+    transform-origin: bottom center;
+}
+
+.coral-tree:hover .tree-trunk {
+    transform: scale(1.2) rotate(8deg);
+}
+
+@keyframes tree-sway {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(3deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(-3deg);
+    }
+}
+
+/* Floating Ship */
+.floating-ship {
+    position: absolute;
+    top: 2%;
+    left: 20%;
+    font-size: 3.5em;
+    animation: ship-float 15s infinite ease-in-out;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.ship-body {
+    transition: transform 0.3s ease;
+}
+
+.floating-ship:hover .ship-body {
+    transform: scale(1.2) rotate(2deg);
+}
+
+.ship-horn-effect {
+    position: absolute;
+    top: -10px;
+    left: -20px;
+    font-size: 0.6em;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s ease;
+}
+
+.ship-horn-active .ship-horn-effect {
+    opacity: 1;
+    transform: scale(1.5);
+    animation: horn-puff 1s ease-out;
+}
+
+@keyframes ship-float {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateX(200px) translateY(-15px) rotate(1deg);
+    }
+
+    50% {
+        transform: translateX(400px) translateY(0) rotate(0deg);
+    }
+
+    75% {
+        transform: translateX(200px) translateY(10px) rotate(-1deg);
+    }
+
+    100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+}
+
+@keyframes horn-puff {
+    0% {
+        opacity: 0;
+        transform: scale(0) translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5) translateY(-20px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(2) translateY(-40px);
+    }
+}
+
+/* Tree dance animation for interaction */
+.tree-dance {
+    animation: tree-excited 1s ease-in-out !important;
+}
+
+@keyframes tree-excited {
+
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: rotate(8deg) scale(1.1);
+    }
+
+    50% {
+        transform: rotate(0deg) scale(1.2);
+    }
+
+    75% {
+        transform: rotate(-8deg) scale(1.1);
+    }
+}
+
+/*Coral Trees */
+.coral-tree {
+    position: absolute;
+    bottom: 0;
+    font-size: 5em;
+    animation: tree-sway 6s infinite ease-in-out;
+    cursor: pointer;
+}
+
+#tree1 {
+    left: 15%;
+    animation-delay: 0s;
+}
+
+#tree2 {
+    left: 50%;
+    animation-delay: 2s;
+}
+
+#tree3 {
+    left: 82%;
+    animation-delay: 4s;
+}
+
+.tree-trunk {
+    transition: transform 0.3s ease;
+    transform-origin: bottom center;
+}
+
+.coral-tree:hover .tree-trunk {
+    transform: scale(1.2) rotate(8deg);
+}
+
+@keyframes tree-sway {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(3deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(-3deg);
+    }
+}
+
+/* Floating Ship */
+.floating-ship {
+    position: absolute;
+    top: 2%;
+    left: 20%;
+    font-size: 4.8em;
+    animation: ship-float 15s infinite ease-in-out;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.ship-body {
+    transition: transform 0.3s ease;
+}
+
+.floating-ship:hover .ship-body {
+    transform: scale(1.2) rotate(2deg);
+}
+
+.ship-horn-effect {
+    position: absolute;
+    top: -10px;
+    left: -20px;
+    font-size: 0.6em;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s ease;
+}
+
+.ship-horn-active .ship-horn-effect {
+    opacity: 1;
+    transform: scale(1.5);
+    animation: horn-puff 1s ease-out;
+}
+
+@keyframes ship-float {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateX(200px) translateY(-15px) rotate(1deg);
+    }
+
+    50% {
+        transform: translateX(400px) translateY(0) rotate(0deg);
+    }
+
+    75% {
+        transform: translateX(200px) translateY(10px) rotate(-1deg);
+    }
+
+    100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+}
+
+@keyframes horn-puff {
+    0% {
+        opacity: 0;
+        transform: scale(0) translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5) translateY(-20px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(2) translateY(-40px);
+    }
+}
+
+/* Tree dance animation for interaction */
+.tree-dance {
+    animation: tree-excited 1s ease-in-out !important;
+}
+
+@keyframes tree-excited {
+
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: rotate(8deg) scale(1.1);
+    }
+
+    50% {
+        transform: rotate(0deg) scale(1.2);
+    }
+
+    75% {
+        transform: rotate(-8deg) scale(1.1);
+    }
+}
+
+/* Float
+ing Coral Trees */
+.coral-tree {
+    position: absolute;
+    bottom: 20%;
+    font-size: 9em;
+    animation: tree-float 8s infinite ease-in-out;
+    cursor: pointer;
+    z-index: 5;
+}
+
+#tree1 {
+    left: 15%;
+    animation-delay: 0s;
+}
+
+#tree2 {
+    left: 50%;
+    animation-delay: 2.5s;
+}
+
+#tree3 {
+    left: 82%;
+    animation-delay: 5s;
+}
+
+.tree-trunk {
+    transition: transform 0.3s ease;
+    transform-origin: center center;
+}
+
+.coral-tree:hover .tree-trunk {
+    transform: scale(1.3) rotate(10deg);
+}
+
+/* Floating animation for trees */
+@keyframes tree-float {
+
+    0%,
+    100% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: translateY(-15px) translateX(10px) rotate(2deg) scale(1.05);
+    }
+
+    50% {
+        transform: translateY(-25px) translateX(-5px) rotate(-1deg) scale(1);
+    }
+
+    75% {
+        transform: translateY(-10px) translateX(15px) rotate(3deg) scale(1.05);
+    }
+}
+
+/* Tree dance animation for interaction */
+.tree-dance {
+    animation: tree-excited 1.2s ease-in-out !important;
+}
+
+@keyframes tree-excited {
+
+    0%,
+    100% {
+        transform: translateY(-20px) rotate(0deg) scale(1.2);
+    }
+
+    25% {
+        transform: translateY(-35px) rotate(10deg) scale(1.4);
+    }
+
+    50% {
+        transform: translateY(-40px) rotate(0deg) scale(1.5);
+    }
+
+    75% {
+        transform: translateY(-35px) rotate(-10deg) scale(1.4);
+    }
+}
